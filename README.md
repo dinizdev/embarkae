@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ✈️ Embarkae
 
-## Getting Started
+Landing Page do projeto **Embarkae**, construída com **Next.js (App Router)**, **Tailwind v4**, **shadcn/ui** e **Supabase**.  
+O objetivo é captar leads de usuários interessados em testar o app (lista de espera).
 
-First, run the development server:
+---
+
+## 🚀 Tecnologias
+
+- [Next.js 15](https://nextjs.org/) (App Router + Server Actions)  
+- [Tailwind CSS v4](https://tailwindcss.com/)  
+- [shadcn/ui](https://ui.shadcn.com/)  
+- [Sonner](https://sonner.emilkowal.ski/) (toasts)  
+- [Supabase](https://supabase.com/) (auth, banco, storage)  
+- [TypeScript](https://www.typescriptlang.org/)  
+
+---
+
+## 📂 Estrutura do Projeto
+
+src/
+├─ app/
+│ ├─ layout.tsx # Layout global + Toaster
+│ ├─ page.tsx # Landing Page
+│ └─ thanks/page.tsx # Página de obrigado (opcional)
+│
+├─ actions/
+│ └─ subscribe.ts # Server Action para salvar leads
+│
+├─ components/
+│ ├─ brand/logo.tsx
+│ └─ site/
+│ ├─ header.tsx
+│ ├─ footer.tsx
+│ ├─ hero.tsx
+│ ├─ feature-cards.tsx
+│ ├─ cta-form.tsx
+│ └─ faq.tsx
+│
+├─ theme/
+│ └─ mode-toggle.tsx
+│
+└─ lib/
+└─ supabase/
+├─ client.ts
+└─ server.ts
+
+yaml
+Copiar código
+
+---
+
+## ⚙️ Instalação
+
+1. Clone o repositório:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/seuuser/embarkae.git
+cd embarkae
+Instale as dependências:
+
+bash
+Copiar código
+pnpm install
+Configure variáveis de ambiente (.env.local):
+
+env
+Copiar código
+NEXT_PUBLIC_SUPABASE_URL=### sua-url-supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=### sua-anon-key
+SUPABASE_SERVICE_ROLE_KEY=### sua-service-role-key
+Crie a tabela de leads no Supabase:
+
+sql
+Copiar código
+create extension if not exists citext;
+
+create table public.waitlist_leads (
+  id uuid primary key default gen_random_uuid(),
+  email citext unique not null,
+  name text,
+  source text default 'lp',
+  created_at timestamptz default now()
+);
+
+alter table public.waitlist_leads enable row level security;
+🖥️ Rodando localmente
+bash
+Copiar código
 pnpm dev
-# or
-bun dev
-```
+Acesse: http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+📦 Deploy
+O deploy recomendado é na Vercel.
+Não esqueça de configurar as variáveis .env no painel da Vercel.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+✨ Funcionalidades
+Hero section com CTA
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Cards de features
 
-## Learn More
+Formulário de inscrição integrado ao Supabase (Server Action)
 
-To learn more about Next.js, take a look at the following resources:
+Toasts com Sonner
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Tema claro/escuro
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Página de obrigado
 
-## Deploy on Vercel
+📄 Licença
+MIT © 2025 - Embarkae
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+markdown
+Copiar código
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Quer que eu já adapte esse `README.md` para ter **badges no topo** (ex: Next.js, Supabase, Vercel deploy) para dei
